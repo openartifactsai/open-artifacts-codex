@@ -1311,7 +1311,7 @@ function publishFolder(home, staging, version) {
 // packages/daemon/package.json
 var package_default = {
   name: "@openartifactsai/daemon",
-  version: "0.28.2",
+  version: "0.28.3",
   private: true,
   type: "module",
   description: "The Open Artifacts daemon (`open-artifacts`): type registry, artifact library, type servers, agent tools, wake routing, the Harness API, MCP and the Shell.",
@@ -1325,12 +1325,12 @@ var package_default = {
     "./light-launcher": "./src/light-launcher.ts"
   },
   dependencies: {
-    "@openartifactsai/harness-kit": "0.28.2",
-    "@openartifactsai/library-page": "0.28.2",
-    "@openartifactsai/model-gateway": "0.28.2",
-    "@openartifactsai/motion-core": "0.28.2",
-    "@openartifactsai/protocol": "0.28.2",
-    "@openartifactsai/server-sdk": "0.28.2"
+    "@openartifactsai/harness-kit": "0.28.3",
+    "@openartifactsai/library-page": "0.28.3",
+    "@openartifactsai/model-gateway": "0.28.3",
+    "@openartifactsai/motion-core": "0.28.3",
+    "@openartifactsai/protocol": "0.28.3",
+    "@openartifactsai/server-sdk": "0.28.3"
   },
   license: "Apache-2.0"
 };

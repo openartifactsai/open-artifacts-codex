@@ -1063,7 +1063,7 @@ What the person sends from the page reaches you as messages that start with \`[A
 \`[Artifact edit request sent to agent]\`. One sent while no session owned the artifact starts with a line of its own
 first, \`[Open Artifacts] \u2026\`, that says why you have it and when it was sent. Depending on your app they arrive:
 
-- added to the person's next message, or keeping your turn going, when the Open Artifacts plugin's hooks are installed;
+- through enabled plugin hooks at session start, with the person's next message, or as a request to continue your turn
 - in the \`messages\` field of the result of any Open Artifacts call;`;
 var COMMENTS_WAIT_CLI = `- when you wait for them: \`ArtifactComments {action: "wait", timeout_ms: 600000}\`, or on the command line
   \`{{cli}} wait --timeout 600000\`. If your app can run a command in the background and
@@ -1074,7 +1074,7 @@ var COMMENTS_WAIT_TOOL = `- when you wait for them: \`ArtifactComments {action: 
 var COMMENTS_HANDLE = `To handle them: read the threads with \`ArtifactComments {action: "read", url}\`, read the artifact's files again (the
 person may have edited them in the page), make the change, then answer each thread with
 \`ArtifactComments {action: "reply", url, thread_id, text, resolve: true}\` in one or two lines on what you changed, or
-why you did not. For an \`[Artifact edit request sent to agent]\` message from the Ask pane (\`Request: ask_\u2026\`), pass its \`ask_\u2026\` ID as \`thread_id\` to send your reply back to the Ask pane (or answer in your final response when your app's \`Stop\` hook is installed). In the conversation, say only that you answered in the threads when you replied to comment threads. Answer only threads or requests sent to you. A Docs follow-up submitted with "Send to {{agent}}" checked comes back in the same thread.
+why you did not. For an \`[Artifact edit request sent to agent]\` message from the Ask pane (\`Request: ask_\u2026\`), pass its \`ask_\u2026\` ID as \`thread_id\` to send your reply back to the Ask pane (or answer in your final response when your app's \`Stop\` hook is enabled). In the conversation, say only that you answered in the threads when you replied to comment threads. Answer only threads or requests sent to you. A Docs follow-up submitted with "Send to {{agent}}" checked comes back in the same thread.
 Use the full thread ID from the message, its number as the pin shows it (\`"#12"\`, from the \`Comment: #12\` line), or a
 unique prefix of at least three characters. A comment may carry marks the person drew (\`Marks (N)\` lines, in the
 coordinates named there) and a \`Picture:\` line: the path of a PNG of the marked area in the artifact folder (the same
@@ -2578,7 +2578,7 @@ import { join as join5, resolve as resolve3 } from "node:path";
 // packages/harness-kit/package.json
 var package_default = {
   name: "@openartifactsai/harness-kit",
-  version: "0.28.2",
+  version: "0.28.3",
   private: true,
   type: "module",
   description: "The SDK an agent app uses to integrate Open Artifacts: find or start the local daemon, hold a Harness API connection that reconnects, register the tools, take comment wakes and page opens, and follow the artifacts its sessions make.",
@@ -2589,7 +2589,7 @@ var package_default = {
     "./legacy": "./src/legacy.ts"
   },
   dependencies: {
-    "@openartifactsai/protocol": "0.28.2"
+    "@openartifactsai/protocol": "0.28.3"
   },
   sideEffects: false,
   engines: {
